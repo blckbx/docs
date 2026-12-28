@@ -11,23 +11,21 @@ nav_order: 7
 sudo apt install git make gcc curl gnupg ca-certificates jq bash
 ```
 ```
-wget https://dl.google.com/go/go1.25.11.linux-amd64.tar.gz
-echo "34f14304e856893f4ba30c2cacfe93906e9de7915c5f6aaaf3a81cdccd7ba30b  go1.25.11.linux-amd64.tar.gz" | sha256sum --check
+wget https://dl.google.com/go/go1.27.5.linux-amd64.tar.gz
+echo "174b28eaedab04ef98bf14ee72d24122d14f66fcde618c76028b61d9f88fff91  go1.27.5.linux-amd64.tar.gz" | sha256sum --check
 ```
 ```
-sudo rm -rf /usr/local/go && sudo tar -C /usr/local -xzf go1.25.11.linux-amd64.tar.gz
+sudo rm -rf /usr/local/go && sudo tar -C /usr/local -xzf go1.27.5.linux-amd64.tar.gz
 export PATH=$PATH:/usr/local/go/bin
-```
-```
-curl https://raw.githubusercontent.com/lightningnetwork/lnd/master/scripts/keys/ziggie1984.asc | gpg --import
 ```
 ```
 git clone https://https://github.com/lightningnetwork/lnd.git && \
 cd lnd
 ```
 ```
-git checkout v0.21.2-beta && \
-git verify-tag v0.21.2-beta
+git checkout v0.22.0-beta && \
+gpg --import scripts/keys/*.asc \
+git verify-tag v0.22.0-beta
 ```
 ```
 make clean && make release-install
