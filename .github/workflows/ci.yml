@@ -16,18 +16,11 @@ jobs:
       - name: Setup Ruby
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: '3.3.7'
-          bundler-cache: false
+          ruby-version: '3.3'
+          bundler-cache: true
 
       - name: Verify Ruby
-        run: |
-          ruby --version
-          which ruby
-          bundle --version
-          which bundle
-
-      - name: Install dependencies
-        run: bundle install
+        run: ruby --version && bundle --version
 
       - name: Build with Jekyll
         run: bundle exec jekyll build
