@@ -11,16 +11,23 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Ruby
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: '3.3'
-          bundler-cache: true
+          ruby-version: '3.3.7'
+          bundler-cache: false
 
-      - name: Check Ruby version
-        run: ruby --version && bundle --version
+      - name: Verify Ruby
+        run: |
+          ruby --version
+          which ruby
+          bundle --version
+          which bundle
+
+      - name: Install dependencies
+        run: bundle install
 
       - name: Build with Jekyll
         run: bundle exec jekyll build
